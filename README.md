@@ -19,7 +19,7 @@ Contains no application code, project lore, machine-specific paths, or secrets.
 ## How loading works
 
 Files on disk cost zero tokens until loaded. Both Antigravity and GitHub Copilot
-automatically discover root `AGENTS.md` and portable skills under
+automatically discover root [AGENTS.md](AGENTS.md) and portable skills under
 `.agents/skills/` (the open Agent Skills standard). Keep only `AGENTS.md` at the
 root (no `GEMINI.md`). If you use GitHub Copilot Code Review or Visual Studio,
 add a one-line `.github/copilot-instructions.md` containing:
@@ -43,8 +43,8 @@ includes in either file.
 >   uses `"servers"`.
 > - **Google Antigravity (App & CLI):** Package as a plugin with `plugin.json`
 >   (or `.antigravity-plugin/plugin.json`) + `mcp_config.json` (`"mcpServers"`,
->   `${PLUGIN_ROOT}` / `${PLUGIN_DATA}`). Root `AGENTS.md`, `.agents/`,
->   `.github/`, `.mcp.json`, and `scripts/check-context-size.ps1` are
+>   `${PLUGIN_ROOT}` / `${PLUGIN_DATA}`). Root [AGENTS.md](AGENTS.md), `.agents/`,
+>   `.github/`, `.mcp.json`, and [scripts/check-context-size.ps1](scripts/check-context-size.ps1) are
 >   contributor-only scaffolding (filter expected contributor/other-tool warnings
 >   with `agy plugin validate --json | jq`, or run `--strict` on a clean staged
 >   bundle).
@@ -64,41 +64,41 @@ includes in either file.
    resources, Copilot + Antigravity host matrix, CSP allowlists, and auth/state
    boundaries.
 4. Invoke one of the bundled official MCP Apps skills to scaffold or migrate:
-   - `create-mcp-app` — build a new MCP App from scratch
-   - `add-app-to-server` — add interactive UI views to an existing MCP server
-   - `convert-web-app` — turn an existing web app into a hybrid web + MCP App
-   - `migrate-oai-app` — migrate an OpenAI Apps SDK app to MCP Apps
-5. Before shipping, run `mcp-release-qa` (live protocol session & contract
-   verification) and `mcp-implementation-security-review` (OWASP MCP Top 10 &
+   - [create-mcp-app](.agents/skills/create-mcp-app/SKILL.md) — build a new MCP App from scratch
+   - [add-app-to-server](.agents/skills/add-app-to-server/SKILL.md) — add interactive UI views to an existing MCP server
+   - [convert-web-app](.agents/skills/convert-web-app/SKILL.md) — turn an existing web app into a hybrid web + MCP App
+   - [migrate-oai-app](.agents/skills/migrate-oai-app/SKILL.md) — migrate an OpenAI Apps SDK app to MCP Apps
+5. Before shipping, run [mcp-release-qa](.agents/skills/mcp-release-qa/SKILL.md) (live protocol session & contract
+   verification) and [mcp-implementation-security-review](.agents/skills/mcp-implementation-security-review/SKILL.md) (OWASP MCP Top 10 &
    RCE/auth audit).
 6. Update [docs/ai/cost.md](docs/ai/cost.md) with your Antigravity and/or GitHub
    Copilot plan limits and preferred models.
-7. If this repository supports ClarifyDoc, run `setup-clarifydoc` during
+7. If this repository supports ClarifyDoc, run [setup-clarifydoc](.agents/skills/setup-clarifydoc/SKILL.md) during
    adoption or initial setup to generate only the needed ClarifyDoc rule,
    skills, `.gitignore` entry, and MCP guidance (otherwise create none).
-8. Run `pwsh -NoProfile -File scripts/check-context-size.ps1 -FailOnWarning` to
+8. Run `pwsh -NoProfile -File scripts/check-context-size.ps1 -FailOnWarning` ([check-context-size.ps1](scripts/check-context-size.ps1)) to
    verify always-on budgets, Antigravity rule caps, and skill deduplication.
 
 ## Curated skills included
 
 Stored once in `.agents/skills/` for both platforms:
 
-- **Official MCP Apps (`modelcontextprotocol/ext-apps`):** `create-mcp-app`,
-  `add-app-to-server`, `convert-web-app`, `migrate-oai-app`.
-- **Official MCP QA & security (`github/awesome-copilot`):** `mcp-release-qa`
+- **Official MCP Apps (`modelcontextprotocol/ext-apps`):** [create-mcp-app](.agents/skills/create-mcp-app/SKILL.md),
+  [add-app-to-server](.agents/skills/add-app-to-server/SKILL.md), [convert-web-app](.agents/skills/convert-web-app/SKILL.md), [migrate-oai-app](.agents/skills/migrate-oai-app/SKILL.md).
+- **Official MCP QA & security (`github/awesome-copilot`):** [mcp-release-qa](.agents/skills/mcp-release-qa/SKILL.md)
   (real protocol session testing & release evidence) and
-  `mcp-implementation-security-review` (OWASP MCP Top 10, baseline controls,
+  [mcp-implementation-security-review](.agents/skills/mcp-implementation-security-review/SKILL.md) (OWASP MCP Top 10, baseline controls,
   and RCE/auth review).
-- **Core workflow:** `coordinate-task` (Antigravity main-agent coordination;
-  Copilot uses `.github/agents/coordinator.agent.md`), `project-remember`,
-  `systematic-debugging` (cross-host MCP Apps lifecycle, CSP/CORS, Copilot tool
+- **Core workflow:** [coordinate-task](.agents/skills/coordinate-task/SKILL.md) (Antigravity main-agent coordination;
+  Copilot uses [.github/agents/coordinator.agent.md](.github/agents/coordinator.agent.md)), [project-remember](.agents/skills/project-remember/SKILL.md),
+  [systematic-debugging](.agents/skills/systematic-debugging/SKILL.md) (cross-host MCP Apps lifecycle, CSP/CORS, Copilot tool
   disambiguation & confirmation dialogs, Antigravity entrypoints, and
-  stdio/HTTP diagnostics), `verification-before-completion` (4-layer testing
+  stdio/HTTP diagnostics), [verification-before-completion](.agents/skills/verification-before-completion/SKILL.md) (4-layer testing
   pyramid separating unit/protocol tests, single-file UI/CSP builds,
   `MCPJam`/`basic-host` emulation, and live Copilot + Antigravity checks).
-- **On-demand generators:** `generate-handoff-canvas` (recreates a Copilot
+- **On-demand generators:** [generate-handoff-canvas](.agents/skills/generate-handoff-canvas/SKILL.md) (recreates a Copilot
   `.github/extensions/<id>/` canvas or Antigravity MCP App side-pane panel),
-  `setup-clarifydoc` (detects ClarifyDoc support at template adoption/init and
+  [setup-clarifydoc](.agents/skills/setup-clarifydoc/SKILL.md) (detects ClarifyDoc support at template adoption/init and
   scaffolds only the needed ClarifyDoc config, rules, and workflow skills).
 
 ## Optional external skills
@@ -119,12 +119,12 @@ needed via the open Skills CLI:
 - **No application code, `package.json`, secrets, or machine-local paths.** Add
   dependencies via your package manager (`npm install`) when scaffolding so
   versions resolve cleanly. Workspace MCP configs live as empty `.example`
-  templates (`.mcp.json.example` and `.agents/mcp_config.json.example`). Never
+  templates ([.mcp.json.example](.mcp.json.example) and [.agents/mcp_config.json.example](.agents/mcp_config.json.example)). Never
   commit literal secrets or user paths.
-- **No enabled workspace hooks.** See `.agents/hooks/README.md` and
-  `.github/hooks/README.md`.
+- **No enabled workspace hooks.** See [.agents/hooks/README.md](.agents/hooks/README.md) and
+  [.github/hooks/README.md](.github/hooks/README.md).
 - **No prebuilt canvas extension or ClarifyDoc skill trees.** Use
-  `generate-handoff-canvas` and `setup-clarifydoc` only in repos that need them.
+  [generate-handoff-canvas](.agents/skills/generate-handoff-canvas/SKILL.md) and [setup-clarifydoc](.agents/skills/setup-clarifydoc/SKILL.md) only in repos that need them.
 
 ## Layout
 

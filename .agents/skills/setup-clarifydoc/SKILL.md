@@ -43,9 +43,9 @@ If none apply, stop — do not pre-create unused ClarifyDoc assets.
 
 Create only the assets appropriate for the repository's actual stack:
 
-1. **`.gitignore`:** add `.clarifydoc/` so generated analysis artifacts are
+1. **[`.gitignore`](../../../.gitignore):** add `.clarifydoc/` so generated analysis artifacts are
    never committed or hand-edited.
-2. **Conditional rules (both platforms, keeping `AGENTS.md` <= ~70 lines):**
+2. **Conditional rules (both platforms, keeping [AGENTS.md](../../../AGENTS.md) <= ~70 lines):**
    - Antigravity: `.agents/rules/clarifydoc.md` (`trigger: model_decision` and
      non-empty `description:` in YAML frontmatter).
    - GitHub Copilot: `.github/instructions/clarifydoc.instructions.md`
@@ -78,7 +78,7 @@ Create only the assets appropriate for the repository's actual stack:
        Workspace**; note that LSP enhancement needs Docker or **ClarifyDoc:
        Resolve Calls with the Editor's Language Servers**.
      - Never hand-edit `.clarifydoc/`, and review diffs if a ClarifyDoc guidance
-       installer tries to append a large boilerplate block to `AGENTS.md`.
+       installer tries to append a large boilerplate block to [AGENTS.md](../../../AGENTS.md).
 3. **Shared portable workflow skills under `.agents/skills/`** (single copy
    loaded by both Antigravity and GitHub Copilot; do not duplicate into
    `.github/skills/`; match each folder name in frontmatter `name:` and use real
@@ -98,7 +98,7 @@ Create only the assets appropriate for the repository's actual stack:
      `clarifydoc-explain-screen/SKILL.md` (`screens`, `routes`, `data_flows`)
      and `clarifydoc-trace-feature/SKILL.md` (`search`, `screens`, `routes`,
      `data_flows`, `trace`).
-4. **`AGENTS.md` pointer (optional):** keep `AGENTS.md` under ~70 lines; at
+4. **[AGENTS.md](../../../AGENTS.md) pointer (optional):** keep `AGENTS.md` under ~70 lines; at
    most add ClarifyDoc to the existing `Map` table rather than pasting a tool
    catalog into always-on context.
 
@@ -109,7 +109,7 @@ Create only the assets appropriate for the repository's actual stack:
    `.github/skills/`, `AGENTS.md` <= ~70 lines, and valid active workspace MCP
    configs with zero secrets or machine-local paths (and no hyphenated
    `.agents/mcp-config.json`).
-2. Confirm relative links, frontmatter, and `.gitignore` coverage for
+2. Confirm relative links, frontmatter, and [.gitignore](../../../.gitignore) coverage for
    `.clarifydoc/`.
 3. Check `clarifydoc_status` first: only if it confirms the MCP server is bound
    to this repository root (not a home directory or another repo), ask before

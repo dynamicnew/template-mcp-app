@@ -35,7 +35,7 @@ prevents safe progress.
    enable or install it rather than abandoning the task. Keep the active task
    checklist synchronized as milestones finish.
 6. Keep the work clean: no temporary files, dead code, or unrelated refactors.
-7. Update `docs/ai/handoff.md` at milestones. Ask before changing settings,
+7. Update [docs/ai/handoff.md](../../../docs/ai/handoff.md) at milestones. Ask before changing settings,
    deploying, or taking destructive actions.
 8. End with one short report: files changed, checks with exact results, and what
    is unverified.

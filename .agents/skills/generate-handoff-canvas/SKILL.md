@@ -6,7 +6,7 @@ description: Generate or recreate a project-local handoff canvas panel (GitHub C
 # Generate a project handoff canvas panel
 
 Build a self-contained, source-backed handoff panel that reads Git state and
-`docs/ai/handoff.md` (and optionally edits `docs/ai/todo.md`). The panel is a
+[docs/ai/handoff.md](../../../docs/ai/handoff.md) (and optionally edits [docs/ai/todo.md](../../../docs/ai/todo.md)). The panel is a
 presentation of repository docs — never a second handoff record.
 
 Ask which host target is needed if unclear: **Copilot canvas extension**
@@ -41,7 +41,7 @@ discovers `extension.mjs` automatically and supplies
   `session.ui.select(...)`, and `session.rpc.canvas.open(...)` with a
   deterministic `instanceId` (`base64url` of `extensionId\0canvasId`) so
   reopening focuses the existing panel.
-- `notes.mjs`: Fixed-path editor for `TODO_PATH` (`docs/ai/todo.md`, max 64 KiB)
+- `notes.mjs`: Fixed-path editor for `TODO_PATH` ([docs/ai/todo.md](../../../docs/ai/todo.md), max 64 KiB)
   at `GET`/`PUT /api/notes`. Rejects symlinks and hardlinks (`lstat`,
   `nlink === 1n`, inode check), uses SHA-256 optimistic concurrency (HTTP 409
   on stale save), serializes in-process saves, uses an exclusive lockfile

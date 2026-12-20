@@ -11,7 +11,7 @@ errors, or commit hardcoded credentials/paths.
 
 ## Establish the actual host surface and build
 
-- Read `#current-handoff` in [docs/ai/handoff.md](../../../docs/ai/handoff.md)
+- Read [docs/ai/handoff.md#current-handoff](../../../docs/ai/handoff.md#current-handoff)
   and relevant sections of [docs/app/spec.md](../../../docs/app/spec.md).
 - Confirm which host surface failed: unit/protocol test, Vite single-file build,
   MCPJam Inspector / `basic-host`, VS Code GitHub Copilot Chat, Copilot CLI,

@@ -3,9 +3,9 @@ trigger: model_decision
 description: Guardrails for creating, editing, or reviewing a project-local handoff canvas panel (.github/extensions/<canvas-id>/ or .agents/plugins/<canvas-id>/).
 ---
 
-- Load the `generate-handoff-canvas` skill before creating a new handoff canvas
+- Load the [generate-handoff-canvas](../../.agents/skills/generate-handoff-canvas/SKILL.md) skill before creating a new handoff canvas
   panel from scratch.
-- Keep `docs/ai/handoff.md` (and `docs/ai/todo.md`) as the sole source of
+- Keep [docs/ai/handoff.md](../../docs/ai/handoff.md) (and [docs/ai/todo.md](../../docs/ai/todo.md)) as the sole source of
   truth; the panel renders them and never creates a parallel handoff record.
 - For Copilot canvas extensions (`.github/extensions/<canvas-id>/extension.mjs`),
   keep the exact folder depth (3 parent hops back to Git root; no `package.json`

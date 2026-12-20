@@ -23,7 +23,7 @@ report unrun commands as passed, and label mocked or emulated results plainly.
 | Layer 4a — VS Code GitHub Copilot verified | Live check in VS Code Copilot Chat agent mode: tool selection alongside built-in tools, `readOnlyHint` auto-run vs editable-argument confirmation dialog, `Show Output`, and DevTools console |
 | Layer 4b — Antigravity packaging & App verified | Fresh `agy plugin validate` (`--strict` on clean bundle or `--json \| jq` filtering expected contributor/other-tool warnings), `agy plugin install` + `agy plugin list --json`, and live Antigravity App check per declared entrypoint (`inline`, `aux_pane`, `global`, `file`) |
 | Release QA & security verified | Completed [mcp-release-qa](../mcp-release-qa/SKILL.md) and [mcp-implementation-security-review](../mcp-implementation-security-review/SKILL.md) evidence |
-| Docs / scaffolding verified | Relative link check, `git diff --check`, and `scripts/check-context-size.ps1` |
+| Docs / scaffolding verified | Relative link check, `git diff --check`, and [scripts/check-context-size.ps1](../../../scripts/check-context-size.ps1) |
 
 ## Check security and hygiene alongside assertions
 

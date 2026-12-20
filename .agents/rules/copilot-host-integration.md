@@ -29,6 +29,10 @@ description: GitHub Copilot (VS Code Chat, Copilot CLI, and M365 Copilot) MCP Ap
     and Copilot CLI) or `Global > Copilot Global` (`~/.copilot/mcp-config.json`,
     `"mcpServers"`). Legacy `.vscode/mcp.json` uses `"servers"` and is now
     superseded by `.mcp.json` / Copilot Global in VS Code's guided flow.
+  - Use checkout-relative paths (such as `node ./dist/main.js --root .`) in
+    `.mcp.json` args rather than `${workspaceFolder}`, which VS Code may pass
+    literally before handshake. Keep [.agents/mcp_config.json.example](../../.agents/mcp_config.json.example) and
+    [.mcp.json.example](../../.mcp.json.example) aligned.
   - Workspace `.mcp.json` / `.vscode/mcp.json` inherit **Workspace Trust** (they
     cannot start in Restricted Mode). Never commit secrets; use `inputs`, env
     vars, or MCP OAuth. On Copilot Business/Enterprise, an admin must enable MCP
@@ -39,4 +43,4 @@ description: GitHub Copilot (VS Code Chat, Copilot CLI, and M365 Copilot) MCP Ap
   - GitHub Copilot CLI runs MCP tools without mounting `ui://` iframes: keep
     plain-text `content` complete and self-explanatory. *(Copilot CLI SDK canvas
     extensions under `.github/extensions/` are a separate API — see
-    `handoff-canvas`.)*
+    [handoff-canvas](handoff-canvas.md).)*

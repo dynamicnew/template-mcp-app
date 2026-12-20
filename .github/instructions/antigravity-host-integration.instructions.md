@@ -47,7 +47,7 @@ description: Google Antigravity MCP App extended layer: com.google.antigravity/u
     `mcp_config.json`, use `${PLUGIN_ROOT}` for read-only bundled files and
     `${PLUGIN_DATA}` for writable state (never hardcode user paths or redeclare
     `PLUGIN_ROOT` / `PLUGIN_DATA` inside `"env"`). Keep contributor scaffolding
-    (root `AGENTS.md`, `.agents/`, `.github/`, `scripts/check-context-size.ps1`)
+    (root [AGENTS.md](../../AGENTS.md), `.agents/`, `.github/`, [scripts/check-context-size.ps1](../../scripts/check-context-size.ps1))
     separate from shipped plugin files.
 - **Antigravity CLI caveat:** Antigravity CLI ignores `_meta.ui.visibility` and
   exposes all tools as plain text — validate inputs and authorize server-side.

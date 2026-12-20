@@ -12,8 +12,8 @@ description: Cross-host MCP server transport (stdio and Streamable HTTP), portab
   - **Remote Streamable HTTP:** Serve over Streamable HTTP (conventionally at
     `/mcp`); legacy HTTP+SSE and `httpUrl` are unsupported.
 - **Portable multi-host configuration:**
-  - Keep `.mcp.json.example` (`"mcpServers"`, shared by VS Code Copilot &
-    Copilot CLI) and `.agents/mcp_config.json.example` (`"mcpServers"`,
+  - Keep [.mcp.json.example](../../.mcp.json.example) (`"mcpServers"`, shared by VS Code Copilot &
+    Copilot CLI) and [.agents/mcp_config.json.example](../../.agents/mcp_config.json.example) (`"mcpServers"`,
     Antigravity workspace) free of secrets and absolute user paths. Note that
     legacy `.vscode/mcp.json` uses `"servers"`.
   - Pin exact reviewed versions for any package-runner references (`npx`, `uvx`)
@@ -29,5 +29,5 @@ description: Cross-host MCP server transport (stdio and Streamable HTTP), portab
   Zod schemas, set accurate annotations (`title`, `readOnlyHint`,
   `destructiveHint`, `idempotentHint`), return actionable `isError: true`
   responses, enforce server-side authorization on `visibility: ["app"]` and
-  `file` tools, and run `mcp-implementation-security-review` before shipping
+  `file` tools, and run [mcp-implementation-security-review](../../.agents/skills/mcp-implementation-security-review/SKILL.md) before shipping
   network-exposed or mutation-capable servers.

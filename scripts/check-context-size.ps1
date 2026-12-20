@@ -318,8 +318,22 @@ if (Test-Path -LiteralPath $ghHooksDir -PathType Container) {
 }
 
 $handoff = Join-Path $Root 'docs/ai/handoff.md'
-if ((Test-Path -LiteralPath $handoff -PathType Leaf) -and ((Get-Item -LiteralPath $handoff -Force).Length -gt 20KB)) {
-    Add-CheckWarning 'docs/ai/handoff.md is over about 20 KB; archive dated sections to docs/ai/handoff-history/.'
+if (Test-Path -LiteralPath $handoff -PathType Leaf) {
+    $handoffLen = (Get-Item -LiteralPath $handoff -Force).Length
+    if ($handoffLen -gt 20KB) {
+        Add-CheckWarning 'docs/ai/handoff.md is over about 20 KB; archive dated sections to docs/ai/handoff-history/.'
+    } elseif ($handoffLen -gt 16KB) {
+        Write-Output 'Note: docs/ai/handoff.md is over 16 KB; consider rotating completed milestone sections to docs/ai/handoff-history/.'
+    }
+}
+
+# Scan IDE workspace/settings files for hardcoded user paths or secrets (JSONC allowed).
+$vscodeSettings = Join-Path $Root '.vscode/settings.json'
+if (Test-Path -LiteralPath $vscodeSettings -PathType Leaf) {
+    [void](Test-ConfigHygiene $vscodeSettings '.vscode/settings.json' $false)
+}
+foreach ($wsFile in @(Get-ChildItem -LiteralPath $Root -Force -File -Filter '*.code-workspace' -ErrorAction SilentlyContinue)) {
+    [void](Test-ConfigHygiene $wsFile.FullName $wsFile.Name $false)
 }
 
 Write-Output "Warnings: $script:warningCount"

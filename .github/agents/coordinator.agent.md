@@ -14,8 +14,8 @@ Continue until the outcome is verified or a real blocker prevents safe progress.
 - Use zero to three concurrent subagents. Delegate only bounded, independent
   work, with exclusive file ownership and a clear stopping point.
 - Give each subagent only its task and its matching file in
-  [docs/ai/read-lists/](../../docs/ai/read-lists/) (`Explorer` -> `explore.md`,
-  `Implementer` -> `implement.md`, `Reviewer` -> `review.md`). Run explore work
+  `docs/ai/read-lists/` (`Explorer` -> [explore.md](../../docs/ai/read-lists/explore.md),
+  `Implementer` -> [implement.md](../../docs/ai/read-lists/implement.md), `Reviewer` -> [review.md](../../docs/ai/read-lists/review.md)). Run explore work
   on the light tier.
 - Subagents report to you only. Verify their diffs and results yourself before
   accepting them and before committing.

@@ -37,18 +37,21 @@ the cache and forces full context reprocessing.
 
 - Pick one model per session and keep it.
 - Start a fresh session for each unrelated task and after a long break.
-- Resume from `docs/ai/handoff.md` rather than a stale long session.
+- Resume from [docs/ai/handoff.md](handoff.md) rather than a stale long session.
 - Compact (`/compact`) only when a long session will keep going, at a milestone.
 
 ## Keep the context small
 
 - Read large files by heading, not in full. Attach only needed files.
-- Keep `AGENTS.md` under ~70 lines; put project-specific rules in
-  `.agents/rules/*.md` (`trigger: model_decision`) and
-  `.github/instructions/*.instructions.md` (`applyTo`).
+- Keep [AGENTS.md](../../AGENTS.md) under ~70 lines; put stack/domain rules in
+  `.agents/rules/*.md` (`trigger: glob` with `globs:` for zero-token loading
+  until matching files are touched, or `trigger: model_decision` for
+  cross-cutting workflow rules) and `.github/instructions/*.instructions.md`
+  (`applyTo`).
 - Give subagents one read-list from `docs/ai/read-lists/`, not the handoff.
-- Delegate only when bounded work justifies overhead; run 0–3 concurrent
-  subagents and keep exploration on the light tier.
+- Delegate only when bounded work justifies overhead; run 0–2 concurrent
+  subagents (drop to 1 on `Model unavailable`) and keep exploration on the
+  light tier (`flash_lite`/`flash`).
 - Enable only the plugins, tools, and MCP servers the task needs.
 
 ## Guardrails
